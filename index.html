@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wendy Carmen - Portfolio</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    @keyframes gradient-shift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    .animated-gradient {
+      background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #4facfe);
+      background-size: 400% 400%;
+      animation: gradient-shift 15s ease infinite;
+    }
+    
+    .glass-effect {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    
+    .float-animation {
+      animation: float 6s ease-in-out infinite;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app" class="w-full h-full animated-gradient overflow-auto">
+   <div class="min-h-full px-6 py-12"><!-- Hero Section -->
+    <header class="text-center mb-16">
+     <h1 id="portfolio-name" class="text-6xl font-bold text-white mb-4 drop-shadow-lg">WENDY CARMEN</h1>
+     <p id="tagline" class="text-2xl text-white opacity-90">Creative Designer &amp; Developer</p>
+    </header><!-- About Section -->
+    <section class="max-w-4xl mx-auto mb-16">
+     <div class="glass-effect rounded-3xl p-8 shadow-2xl float-animation">
+      <h2 id="about-title" class="text-4xl font-bold text-white mb-6">About Me</h2>
+      <p id="about-text" class="text-lg text-white leading-relaxed">Welcome to my portfolio! I'm a passionate creative professional dedicated to bringing ideas to life through innovative design and thoughtful development. With a keen eye for detail and a love for pushing boundaries, I create experiences that inspire and engage.</p>
+     </div>
+    </section><!-- Work Grid -->
+    <section class="max-w-6xl mx-auto mb-16">
+     <h2 class="text-4xl font-bold text-white text-center mb-12">Featured Work</h2>
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"><!-- Project Card 1 -->
+      <div class="glass-effect rounded-2xl p-6 shadow-xl hover:scale-105 transition-transform duration-300">
+       <div class="w-full h-48 bg-gradient-to-br from-purple-400 to-pink-400 rounded-xl mb-4 flex items-center justify-center"><span class="text-6xl">🎨</span>
+       </div>
+       <h3 class="text-2xl font-bold text-white mb-2">Project One</h3>
+       <p class="text-white opacity-80">Creative design exploration</p>
+      </div><!-- Project Card 2 -->
+      <div class="glass-effect rounded-2xl p-6 shadow-xl hover:scale-105 transition-transform duration-300">
+       <div class="w-full h-48 bg-gradient-to-br from-blue-400 to-cyan-400 rounded-xl mb-4 flex items-center justify-center"><span class="text-6xl">💻</span>
+       </div>
+       <h3 class="text-2xl font-bold text-white mb-2">Project Two</h3>
+       <p class="text-white opacity-80">Web development showcase</p>
+      </div><!-- Project Card 3 -->
+      <div class="glass-effect rounded-2xl p-6 shadow-xl hover:scale-105 transition-transform duration-300">
+       <div class="w-full h-48 bg-gradient-to-br from-yellow-400 to-orange-400 rounded-xl mb-4 flex items-center justify-center"><span class="text-6xl">✨</span>
+       </div>
+       <h3 class="text-2xl font-bold text-white mb-2">Project Three</h3>
+       <p class="text-white opacity-80">Brand identity design</p>
+      </div>
+     </div>
+    </section><!-- Contact Section -->
+    <section class="max-w-2xl mx-auto text-center">
+     <div class="glass-effect rounded-3xl p-10 shadow-2xl">
+      <h2 id="contact-title" class="text-4xl font-bold text-white mb-6">Let's Connect</h2>
+      <p id="email-label" class="text-xl text-white mb-8">Ready to collaborate? Get in touch!</p><button id="contact-button" class="bg-white text-purple-600 font-bold text-lg px-10 py-4 rounded-full hover:bg-opacity-90 transition-all duration-300 shadow-lg hover:shadow-2xl transform hover:scale-105"> Contact Me </button>
+     </div>
+    </section><!-- Footer -->
+    <footer class="text-center mt-16 pb-8">
+     <p class="text-white opacity-75">© 2024 Wendy Carmen. All rights reserved.</p>
+    </footer>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      background_gradient_1: "#667eea",
+      background_gradient_2: "#764ba2",
+      background_gradient_3: "#f093fb",
+      background_gradient_4: "#4facfe",
+      surface_color: "rgba(255, 255, 255, 0.1)",
+      text_color: "#ffffff",
+      button_background: "#ffffff",
+      button_text: "#764ba2",
+      portfolio_name: "WENDY CARMEN",
+      tagline: "Creative Designer & Developer",
+      about_title: "About Me",
+      about_text: "Welcome to my portfolio! I'm a passionate creative professional dedicated to bringing ideas to life through innovative design and thoughtful development. With a keen eye for detail and a love for pushing boundaries, I create experiences that inspire and engage.",
+      contact_title: "Let's Connect",
+      email_label: "Ready to collaborate? Get in touch!",
+      button_text: "Contact Me",
+      font_family: "sans-serif",
+      font_size: 16
+    };
+
+    async function onConfigChange(config) {
+      const baseSize = config.font_size || defaultConfig.font_size;
+      const customFont = config.font_family || defaultConfig.font_family;
+      const baseFontStack = 'Arial, sans-serif';
+
+      // Apply colors
+      const appElement = document.getElementById('app');
+      appElement.style.background = `linear-gradient(-45deg, ${config.background_gradient_1 || defaultConfig.background_gradient_1}, ${config.background_gradient_2 || defaultConfig.background_gradient_2}, ${config.background_gradient_3 || defaultConfig.background_gradient_3}, ${config.background_gradient_4 || defaultConfig.background_gradient_4})`;
+      appElement.style.backgroundSize = '400% 400%';
+      
+      const glassElements = document.querySelectorAll('.glass-effect');
+      glassElements.forEach(el => {
+        el.style.background = config.surface_color || defaultConfig.surface_color;
+      });
+
+      const textElements = document.querySelectorAll('h1, h2, h3, p, button');
+      textElements.forEach(el => {
+        if (!el.id || el.id !== 'contact-button') {
+          el.style.color = config.text_color || defaultConfig.text_color;
+        }
+      });
+
+      const contactButton = document.getElementById('contact-button');
+      contactButton.style.background = config.button_background || defaultConfig.button_background;
+      contactButton.style.color = config.button_text || defaultConfig.button_text;
+
+      // Apply text content
+      document.getElementById('portfolio-name').textContent = config.portfolio_name || defaultConfig.portfolio_name;
+      document.getElementById('tagline').textContent = config.tagline || defaultConfig.tagline;
+      document.getElementById('about-title').textContent = config.about_title || defaultConfig.about_title;
+      document.getElementById('about-text').textContent = config.about_text || defaultConfig.about_text;
+      document.getElementById('contact-title').textContent = config.contact_title || defaultConfig.contact_title;
+      document.getElementById('email-label').textContent = config.email_label || defaultConfig.email_label;
+      document.getElementById('contact-button').textContent = config.button_text || defaultConfig.button_text;
+
+      // Apply fonts
+      document.getElementById('portfolio-name').style.fontFamily = `${customFont}, ${baseFontStack}`;
+      document.getElementById('portfolio-name').style.fontSize = `${baseSize * 3.75}px`;
+      
+      document.getElementById('tagline').style.fontFamily = `${customFont}, ${baseFontStack}`;
+      document.getElementById('tagline').style.fontSize = `${baseSize * 1.5}px`;
+      
+      const h2Elements = document.querySelectorAll('h2');
+      h2Elements.forEach(el => {
+        el.style.fontFamily = `${customFont}, ${baseFontStack}`;
+        el.style.fontSize = `${baseSize * 2.5}px`;
+      });
+
+      const h3Elements = document.querySelectorAll('h3');
+      h3Elements.forEach(el => {
+        el.style.fontFamily = `${customFont}, ${baseFontStack}`;
+        el.style.fontSize = `${baseSize * 1.5}px`;
+      });
+
+      const pElements = document.querySelectorAll('p');
+      pElements.forEach(el => {
+        el.style.fontFamily = `${customFont}, ${baseFontStack}`;
+        el.style.fontSize = `${baseSize * 1.125}px`;
+      });
+
+      contactButton.style.fontFamily = `${customFont}, ${baseFontStack}`;
+      contactButton.style.fontSize = `${baseSize * 1.125}px`;
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_gradient_1 || defaultConfig.background_gradient_1,
+            set: (value) => {
+              config.background_gradient_1 = value;
+              window.elementSdk.setConfig({ background_gradient_1: value });
+            }
+          },
+          {
+            get: () => config.surface_color || defaultConfig.surface_color,
+            set: (value) => {
+              config.surface_color = value;
+              window.elementSdk.setConfig({ surface_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.button_background || defaultConfig.button_background,
+            set: (value) => {
+              config.button_background = value;
+              window.elementSdk.setConfig({ button_background: value });
+            }
+          },
+          {
+            get: () => config.button_text || defaultConfig.button_text,
+            set: (value) => {
+              config.button_text = value;
+              window.elementSdk.setConfig({ button_text: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => {
+            config.font_family = value;
+            window.elementSdk.setConfig({ font_family: value });
+          }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (value) => {
+            config.font_size = value;
+            window.elementSdk.setConfig({ font_size: value });
+          }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["portfolio_name", config.portfolio_name || defaultConfig.portfolio_name],
+        ["tagline", config.tagline || defaultConfig.tagline],
+        ["about_title", config.about_title || defaultConfig.about_title],
+        ["about_text", config.about_text || defaultConfig.about_text],
+        ["contact_title", config.contact_title || defaultConfig.contact_title],
+        ["email_label", config.email_label || defaultConfig.email_label],
+        ["button_text", config.button_text || defaultConfig.button_text]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+
+    // Contact button interaction
+    document.getElementById('contact-button').addEventListener('click', () => {
+      const message = document.createElement('div');
+      message.textContent = 'Contact form coming soon! 📧';
+      message.className = 'fixed top-8 left-1/2 transform -translate-x-1/2 bg-white text-purple-600 px-8 py-4 rounded-full shadow-2xl font-bold z-50';
+      document.body.appendChild(message);
+      
+      setTimeout(() => {
+        message.style.transition = 'opacity 0.5s';
+        message.style.opacity = '0';
+        setTimeout(() => message.remove(), 500);
+      }, 2000);
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ae4c83152c0bc43',t:'MTc2NTc4OTU1NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
